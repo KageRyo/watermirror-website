@@ -77,7 +77,7 @@ export const en: Copy = {
     formulaTitle: "The WQI5 formula",
     formulaBody: "Each indicator is converted to a sub-index between 0 and 100. WQI5 is the equal-weighted mean of the five, rounded to three decimals.",
     formulaLink: "Read the sub-index equations",
-    sourceOfTruth: "The app never scores data on its own. The API is the single source of truth, so every client gets the same answer.",
+    sourceOfTruth: "The app never scores data on its own. It always uses the API's result, so every client gets the same answer.",
     diagram: {
       title: "System overview",
       app: { title: "WaterMirror app", body: "Android app built with Expo and React Native" },
@@ -107,7 +107,7 @@ export const en: Copy = {
     chartTitle: "Mean absolute error with all five inputs (lower is better)",
     columns: { model: "Model", mae: "MAE", r2: "R²" },
     caveat: "Averaged over five repeated splits. Error is measured against the dataset's Score column. The formula itself differs from that column (MAE {formulaMae}) and the cause is still under investigation, so a lower error does not make a model more correct than the formula.",
-    artifacts: "The research dataset and trained model files are not distributed. The formula works out of the box; trained models must be supplied locally.",
+    artifacts: "The research dataset and trained model files are not distributed. The formula works out of the box. To use a trained model, put its file on your own machine.",
     modelCard: "Read the model card",
   },
   missing: {
@@ -154,7 +154,7 @@ export const en: Copy = {
     server: {
       title: "Run the API",
       body: "Needs Python 3.10 or newer. The direct formula needs no model files.",
-      pypi: "The runtime is also on PyPI as `wqsurrogatemodels`.",
+      pypi: "You can also install the API from PyPI: `wqsurrogatemodels`.",
     },
     api: {
       title: "Call it from anything",
