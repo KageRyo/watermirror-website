@@ -5,7 +5,7 @@ export const zhTW: Copy = {
   meta: {
     title: "WaterMirror｜WQI5 水質評估",
     description:
-      "WaterMirror 把五項水質指標換算成 WQI5 分數、水質等級與各指標狀態。提供 Android App、開放的 FastAPI 服務，並已在 Jetson Nano 上完成實測部署。",
+      "WaterMirror 把五項水質指標換算成 WQI5 分數、水質等級與各指標狀態。提供 Android App 和開放的 FastAPI 服務，也實際部署到 Jetson Nano 測試過。",
   },
   skip: "跳到主要內容",
   nav: {
@@ -48,7 +48,7 @@ export const zhTW: Copy = {
       },
       {
         title: "選擇計算方式",
-        body: "直接用 WQI5 公式計算，或改用六種訓練好的模型比較：線性回歸、多項式回歸、SVM、隨機森林、XGBoost、LightGBM。",
+        body: "直接用 WQI5 公式計算，或挑一種訓練好的模型來算，和公式結果對照。模型有六種：線性回歸、多項式回歸、SVM、隨機森林、XGBoost、LightGBM。",
       },
       {
         title: "看懂分數代表什麼",
@@ -56,7 +56,7 @@ export const zhTW: Copy = {
       },
       {
         title: "連到自己的伺服器",
-        body: "在「後端設定」輸入後端位址，送出資料前先測試健康與就緒狀態；位址會儲存在手機上。",
+        body: "在「後端設定」輸入後端位址，送出資料前，可以先測試後端連不連得上、是否已就緒；位址會儲存在手機上。",
       },
       {
         title: "支援四種語言",
@@ -90,7 +90,7 @@ export const zhTW: Copy = {
     },
   },
   bands: {
-    title: "六個等級，各有適用用途",
+    title: "六個等級，各自適合的用途",
     intro: "API 會把每個分數歸入六個等級之一，App 再列出 WQI5 分級建議的用途。WQI5 只涵蓋五項指標，要作為飲用水，仍須符合飲用水水質標準。",
     tableLabel: "WQI5 等級、分數區間與適用用途",
     names: { excellent: "優良", good: "良好", fair: "中等", poor: "不良", bad: "糟糕", terrible: "惡劣" },
@@ -105,11 +105,11 @@ export const zhTW: Copy = {
   },
   models: {
     title: "公式是基準，模型用來比較",
-    intro: "五項指標齊全時，預設且作為基準的是 WQI5 公式。另外訓練了六種回歸模型來近似公式，用來比較準確度與運算成本，也用在缺少指標的實驗情境。",
+    intro: "五項指標齊全時，預設用 WQI5 公式計算，也以它為基準。另外訓練了六種回歸模型來近似公式，用來比較準確度與運算成本，也用在缺少指標的實驗情境。",
     chartTitle: "五項指標齊全時的平均絕對誤差（越低越好）",
     columns: { model: "模型", mae: "MAE", r2: "R²" },
-    caveat: "為五次重複切分的平均。誤差是對資料集的 Score 欄位計算；公式本身與該欄位也有差距（MAE {formulaMae}），原因仍在調查，因此模型誤差較低不代表比公式更正確。",
-    artifacts: "研究資料集與訓練好的模型檔不隨專案公開。公式可以直接使用；模型需自行在本機提供。",
+    caveat: "數字是五次重複切分的平均，誤差以資料集的 Score 欄位為準。公式算出的分數和這個欄位也有差距（MAE {formulaMae}），原因還在查，所以模型誤差較低，不代表它比公式更正確。",
+    artifacts: "研究資料集與訓練好的模型檔不隨專案公開。公式可以直接使用；要用模型，得自己把模型檔放到本機。",
     modelCard: "查看模型卡",
   },
   missing: {
@@ -119,7 +119,7 @@ export const zhTW: Copy = {
     uses: "使用 {names}",
     listSeparator: "、",
     listAnd: " 與 ",
-    retrain: "不用它重新訓練",
+    retrain: "拿掉它重新訓練",
     fillIn: "先從其他指標補齊",
     usable: "可作為估計",
     unreliable: "不可靠",
@@ -130,7 +130,7 @@ export const zhTW: Copy = {
   },
   edge: {
     title: "在 2 GB 的 Jetson Nano 上實測",
-    intro: "同一套 API 以 Docker 跑在 Jetson Nano 2GB（四核 Cortex-A57）上，只用 CPU 推論，模型訓練不在裝置上進行。",
+    intro: "同一套 API 以 Docker 跑在 Jetson Nano 2GB（四核 Cortex-A57）上，只用 CPU 推論，模型不在 Nano 上訓練。",
     chartTitle: "Nano 上的單筆請求回應時間",
     columns: { path: "計算方式", p95: "第 95 百分位", p50: "中位數" },
     chartNote: "暖機後的單筆 HTTP 請求，走裝置本機迴路，MAXN 電源模式，每種方式 300 次。冷啟動載入另外量測。",
@@ -142,7 +142,7 @@ export const zhTW: Copy = {
     xgboostBody: "第一次部署到 Nano 時用的是 XGBoost 2.1.4，模型能正常載入，分數卻是錯的。與 x86 參考結果比對時發現問題，改為固定 3.2.0 後修正。",
     rfFigure: "{size} GB",
     rfTitle: "隨機森林最吃資源",
-    rfBody: "這是正式版隨機森林的模型檔大小。冷啟動載入要 {cold} 秒，記憶體峰值 {peak} GiB，而裝置只有 {ram} GiB。200 棵樹的版本檔案小了三分之一，誤差只多 {mae}%，在完整確認實驗之前仍維持候選。",
+    rfBody: "這是正式版隨機森林的模型檔大小。冷啟動載入要 {cold} 秒，記憶體峰值 {peak} GiB，而裝置只有 {ram} GiB。200 棵樹的版本檔案小了三分之一，誤差只多 {mae}%。完整的確認實驗還沒做，目前只是候選。",
     readMore: "查看完整實測報告",
   },
   start: {
@@ -156,7 +156,7 @@ export const zhTW: Copy = {
     server: {
       title: "架設 API",
       body: "需要 Python 3.10 以上。只用公式時不需要任何模型檔。",
-      pypi: "執行套件也已發布到 PyPI：`wqsurrogatemodels`。",
+      pypi: "也可以用 pip 從 PyPI 安裝，套件名稱是 `wqsurrogatemodels`。",
     },
     api: {
       title: "從任何程式呼叫",
