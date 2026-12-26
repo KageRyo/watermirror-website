@@ -89,11 +89,11 @@ export const en: Copy = {
   },
   bands: {
     title: "Six bands, each with a use",
-    intro: "The API places every score in one of six bands, and the app shows the uses the WQI5 classification suggests for that band. WQI5 covers five indicators only, so water for drinking still has to meet drinking-water standards.",
+    intro: "The API places every score in one of six bands, and the app shows the uses the WQI5 classification suggests for that band. This only assesses water-quality parameters. It is not a test against drinking-water standards.",
     tableLabel: "WQI5 bands, score ranges and suitable uses",
     names: { excellent: "Excellent", good: "Good", fair: "Fair", poor: "Poor", bad: "Bad", terrible: "Terrible" },
     uses: {
-      excellent: "Suitable for many uses. This band alone does not show whether the water is safe to drink.",
+      excellent: "Suitable for many uses. This is not a drinking-water test.",
       good: "Suitable as a tap-water source and for aquaculture, industry, recreation and irrigation.",
       fair: "A tap-water source only after special treatment. Suitable for rough-fish farming, industry, recreation and irrigation.",
       poor: "Suitable only for irrigation or industrial cooling.",
