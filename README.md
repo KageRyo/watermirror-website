@@ -67,7 +67,7 @@ unless otherwise stated. See [LICENSE](LICENSE).
 The Barlow font files in `src/app/fonts/` are licensed under the SIL Open Font License 1.1; see
 [`src/app/fonts/OFL.txt`](src/app/fonts/OFL.txt).
 
-It does not grant any rights to research datasets, trained model artifacts, or other materials that
-are not distributed with this repository. Figures shown on the site are aggregate results published
+The license covers only what is in this repository. Research datasets, trained models, and other
+materials kept elsewhere are not included. Figures shown on the site are aggregate results published
 in [WQSurrogateModels](https://github.com/KageRyo/WQSurrogateModels). Obtain monitoring data from
-the official information network and comply with the applicable source terms.
+the official information network and follow its terms.
