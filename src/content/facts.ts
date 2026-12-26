@@ -26,10 +26,10 @@ export const links = {
   author: "https://github.com/KageRyo",
 } as const;
 
-// GitHub releases WaterMirror-v2.3.9 (2026-11-25) and WQSurrogateModels-v2.3.1
+// GitHub releases WaterMirror-v2.3.10 (2026-12-26) and WQSurrogateModels-v2.3.1
 // (2026-11-05).
 export const versions = {
-  app: "2.3.9",
+  app: "2.3.10",
   api: "2.3.1",
 } as const;
 
