@@ -93,7 +93,7 @@ export const en: Copy = {
     tableLabel: "WQI5 bands, score ranges and suitable uses",
     names: { excellent: "Excellent", good: "Good", fair: "Fair", poor: "Poor", bad: "Bad", terrible: "Terrible" },
     uses: {
-      excellent: "Suitable for all uses. Drinkable after chlorine disinfection.",
+      excellent: "Suitable for many uses. This band alone does not show whether the water is safe to drink.",
       good: "Suitable as a tap-water source and for aquaculture, industry, recreation and irrigation.",
       fair: "A tap-water source only after special treatment. Suitable for rough-fish farming, industry, recreation and irrigation.",
       poor: "Suitable only for irrigation or industrial cooling.",

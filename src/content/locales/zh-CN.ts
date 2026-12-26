@@ -97,7 +97,7 @@ export const zhCN: Copy = {
     tableLabel: "WQI5 等级、分数区间和适用用途",
     names: { excellent: "优良", good: "良好", fair: "中等", poor: "不良", bad: "糟糕", terrible: "恶劣" },
     uses: {
-      excellent: "可用于各种用途，加氯消毒后可直接饮用。",
+      excellent: "可用于各种用途，但不能只凭这个等级判断能否饮用。",
       good: "可作为自来水水源，以及水产养殖、工业、游憩和灌溉用水。",
       fair: "经特殊处理后可作为自来水水源；可养殖对水质要求较低的鱼类，并供工业、游憩和灌溉用水。",
       poor: "仅适合灌溉或工业冷却。",
